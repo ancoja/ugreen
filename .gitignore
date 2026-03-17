@@ -1,0 +1,17 @@
+# Ignorar empaquetados pesados
+*.deb
+*.gz
+
+# Ignorar archivos del entorno de compilacion
+ugreen-ax900-dkms-pkg/
+*.o
+*.ko
+*.mod.c
+.*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+
+# Archivos de SO
+.DS_Store
+Thumbs.db
