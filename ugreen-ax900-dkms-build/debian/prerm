@@ -1,0 +1,22 @@
+#!/bin/bash
+set -e
+
+DKMS_NAME="aic8800"
+DKMS_VERSION="2.0.0"
+
+echo "Desinstalando Ugreen AX900 Driver (DKMS)..."
+
+# Unload modules
+echo "Descargando módulos..."
+rmmod aic8800_fdrv 2>/dev/null || true
+rmmod aic_load_fw 2>/dev/null || true
+
+# Remove from DKMS
+if dkms status "${DKMS_NAME}/${DKMS_VERSION}" 2>/dev/null | grep -q "${DKMS_VERSION}"; then
+    echo "DKMS: Removiendo módulo..."
+    dkms remove "${DKMS_NAME}/${DKMS_VERSION}" --all 2>/dev/null || true
+fi
+
+echo "✓ Driver removido exitosamente"
+echo ""
+echo "Reinicia tu sistema para completar la desinstalación."

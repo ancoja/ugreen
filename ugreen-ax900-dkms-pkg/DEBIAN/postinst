@@ -1,0 +1,52 @@
+#!/bin/bash
+set -e
+
+DKMS_NAME="aic8800"
+DKMS_VERSION="2.0.0"
+
+echo "================================================"
+echo "  Instalando Ugreen AX900 WiFi 6 Driver (DKMS)"
+echo "================================================"
+
+# Add the module to DKMS
+if dkms status "${DKMS_NAME}/${DKMS_VERSION}" 2>/dev/null | grep -q "${DKMS_VERSION}"; then
+    echo "DKMS: Módulo ya registrado, actualizando..."
+    dkms remove "${DKMS_NAME}/${DKMS_VERSION}" --all 2>/dev/null || true
+fi
+
+echo "DKMS: Registrando módulo..."
+dkms add -m "${DKMS_NAME}" -v "${DKMS_VERSION}" 2>/dev/null || true
+
+echo "DKMS: Compilando para kernel $(uname -r)..."
+dkms build -m "${DKMS_NAME}" -v "${DKMS_VERSION}" -k "$(uname -r)"
+
+echo "DKMS: Instalando módulos..."
+dkms install -m "${DKMS_NAME}" -v "${DKMS_VERSION}" -k "$(uname -r)"
+
+# Load modules
+echo "Cargando módulos..."
+modprobe cfg80211 2>/dev/null || true
+modprobe aic_load_fw 2>/dev/null || true
+modprobe aic8800_fdrv 2>/dev/null || true
+
+# Update initramfs
+echo "Actualizando initramfs..."
+update-initramfs -u -k all 2>/dev/null || true
+
+echo ""
+echo "================================================"
+echo "  ✓ Driver instalado exitosamente con DKMS"
+echo "================================================"
+echo ""
+echo "Beneficios de DKMS:"
+echo "  • El driver se recompilará automáticamente"
+echo "    con cada actualización de kernel"
+echo ""
+echo "Próximos pasos:"
+echo "  1. Conecta tu adaptador Ugreen AX900 USB"
+echo "  2. Espera 2-3 segundos"
+echo "  3. Verifica con: ifconfig"
+echo ""
+echo "Verificar estado DKMS:"
+echo "  dkms status | grep aic8800"
+echo ""

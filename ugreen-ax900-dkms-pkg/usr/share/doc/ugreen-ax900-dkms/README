@@ -1,0 +1,4 @@
+Ugreen AX900 WiFi 6 USB Adapter Driver (DKMS)
+Chipset: AIC8800D80 | WiFi 6 (802.11ax) | USB 3.0
+DKMS: auto-recompile on kernel update
+Source: https://github.com/saarp/CM762_Driver

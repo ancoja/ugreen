@@ -1,0 +1,1 @@
+cmd_/home/angel/projects/ugreen/ugreen-ax900-dkms-pkg/usr/src/aic8800-2.0.0/Module.symvers := sed 's/\.ko$$/\.o/' /home/angel/projects/ugreen/ugreen-ax900-dkms-pkg/usr/src/aic8800-2.0.0/modules.order | scripts/mod/modpost -m -a  -o /home/angel/projects/ugreen/ugreen-ax900-dkms-pkg/usr/src/aic8800-2.0.0/Module.symvers -e -i Module.symvers   -T -

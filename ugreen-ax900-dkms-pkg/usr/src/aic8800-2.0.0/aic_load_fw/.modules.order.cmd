@@ -1,0 +1,1 @@
+cmd_/home/angel/projects/ugreen/ugreen-ax900-dkms-pkg/usr/src/aic8800-2.0.0/aic_load_fw/modules.order := {   echo /home/angel/projects/ugreen/ugreen-ax900-dkms-pkg/usr/src/aic8800-2.0.0/aic_load_fw/aic_load_fw.ko; :; } | awk '!x[$$0]++' - > /home/angel/projects/ugreen/ugreen-ax900-dkms-pkg/usr/src/aic8800-2.0.0/aic_load_fw/modules.order

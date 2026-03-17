@@ -1,0 +1,21 @@
+Package: ugreen-ax900-dkms
+Version: 2.0.0-1
+Architecture: all
+Maintainer: Angel <angel@local>
+Installed-Size: 6144
+Depends: dkms, linux-headers-generic | linux-headers-amd64 | linux-headers-$(uname -r)
+Recommends: network-manager
+Section: kernel
+Priority: optional
+Homepage: https://github.com/saarp/CM762_Driver
+Description: Ugreen AX900 WiFi 6 USB Adapter Driver (DKMS)
+ Driver DKMS para el adaptador USB WiFi Ugreen AX900 con chipset AIC8800D80.
+ El driver se recompila automáticamente con cada actualización de kernel.
+ .
+ Características:
+  * WiFi 6 (802.11ax) hasta 1.2 Gbps
+  * Dual band 2.4 GHz / 5 GHz
+  * DKMS: recompilación automática con actualizaciones de kernel
+  * Firmware incluido
+ .
+ Después de instalar, el adaptador aparecerá como wlan0 o wlan1.
